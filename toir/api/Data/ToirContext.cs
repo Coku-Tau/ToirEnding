@@ -1,10 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using api.Data.Models;
 using Microsoft.EntityFrameworkCore;
-using api.Data.Models;
+using ToirApi.Data.Models;
 
-namespace api.Data;
+namespace ToirApi.Data;
 
 public partial class ToirContext : DbContext
 {

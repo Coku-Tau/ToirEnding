@@ -1,9 +1,8 @@
-
-
 using System.Text.Json;
-using api.Common;
-using api.Data;
 using Microsoft.EntityFrameworkCore;
+using ToirApi.Features;
+using ToirApi.Common;
+using ToirApi.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,9 +14,11 @@ builder.Services.ConfigureHttpJsonOptions(o =>
 
 builder.Services.AddOpenApi();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
 var app = builder.Build();
 
 app.MapOpenApi();
+app.MapEquipment();
 
 app.Run();
 

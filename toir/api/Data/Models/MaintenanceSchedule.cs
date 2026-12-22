@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace api.Data.Models;
+namespace ToirApi.Data.Models;
 
 public partial class MaintenanceSchedule
 {

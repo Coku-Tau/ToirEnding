@@ -1,0 +1,97 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "G:\\prog\\prdb\\ToirEnding\\toir\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{8F3EFAE4-5841-4C57-9006-0C56D1DA0A8D}|api\\ToirApi.csproj|g:\\prog\\prdb\\toirending\\toir\\api\\features\\workorders.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8F3EFAE4-5841-4C57-9006-0C56D1DA0A8D}|api\\ToirApi.csproj|solutionrelative:api\\features\\workorders.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8F3EFAE4-5841-4C57-9006-0C56D1DA0A8D}|api\\ToirApi.csproj|g:\\prog\\prdb\\toirending\\toir\\api\\features\\auth.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8F3EFAE4-5841-4C57-9006-0C56D1DA0A8D}|api\\ToirApi.csproj|solutionrelative:api\\features\\auth.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8F3EFAE4-5841-4C57-9006-0C56D1DA0A8D}|api\\api.csproj|g:\\prog\\prdb\\toirending\\toir\\api\\features\\equipments.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8F3EFAE4-5841-4C57-9006-0C56D1DA0A8D}|api\\api.csproj|solutionrelative:api\\features\\equipments.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C47D0852-1C92-488F-B872-F36961401B13}|shared\\shared.csproj|g:\\prog\\prdb\\toirending\\toir\\shared\\dto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C47D0852-1C92-488F-B872-F36961401B13}|shared\\shared.csproj|solutionrelative:shared\\dto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 223,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Dto.cs",
+              "DocumentMoniker": "G:\\prog\\prdb\\ToirEnding\\toir\\shared\\Dto.cs",
+              "RelativeDocumentMoniker": "shared\\Dto.cs",
+              "ToolTip": "G:\\prog\\prdb\\ToirEnding\\toir\\shared\\Dto.cs*",
+              "RelativeToolTip": "shared\\Dto.cs*",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAABuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-22T09:17:45.369Z",
+              "IsPinned": true,
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "WorkOrders.cs",
+              "DocumentMoniker": "G:\\prog\\prdb\\ToirEnding\\toir\\api\\Features\\WorkOrders.cs",
+              "RelativeDocumentMoniker": "api\\Features\\WorkOrders.cs",
+              "ToolTip": "G:\\prog\\prdb\\ToirEnding\\toir\\api\\Features\\WorkOrders.cs",
+              "RelativeToolTip": "api\\Features\\WorkOrders.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHAAAABrAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-22T09:50:20.1Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Auth.cs",
+              "DocumentMoniker": "G:\\prog\\prdb\\ToirEnding\\toir\\api\\Features\\Auth.cs",
+              "RelativeDocumentMoniker": "api\\Features\\Auth.cs",
+              "ToolTip": "G:\\prog\\prdb\\ToirEnding\\toir\\api\\Features\\Auth.cs",
+              "RelativeToolTip": "api\\Features\\Auth.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-22T09:50:17.174Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Equipments.cs",
+              "DocumentMoniker": "G:\\prog\\prdb\\ToirEnding\\toir\\api\\Features\\Equipments.cs",
+              "RelativeDocumentMoniker": "api\\Features\\Equipments.cs",
+              "ToolTip": "G:\\prog\\prdb\\ToirEnding\\toir\\api\\Features\\Equipments.cs",
+              "RelativeToolTip": "api\\Features\\Equipments.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAGgAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-22T09:37:32.072Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

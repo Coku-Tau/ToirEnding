@@ -1,10 +1,10 @@
-﻿using api.Common;
-using api.Data;
-using api.Data.Models;
+﻿using ToirApi.Common;
 using Microsoft.EntityFrameworkCore;
-using shared;
+using Shared;
+using ToirApi.Data;
+using ToirApi.Data.Models;
 
-namespace api.Features;
+namespace ToirApi.Features;
 
 public static class Equipments
 {
@@ -102,7 +102,7 @@ public static class Equipments
     private static async Task<IResult> Put(int id, EquipmentRequest r, ToirContext db)
     {
         var e = await db.Equipment.FindAsync(id);
-        if (e is null) return Api.NotFound("Не найдено");
+        if (e is null) return Api.NotFound();
         e.Status = r.Status;
         e.OperationStart = r.OpStart;
         
@@ -120,7 +120,7 @@ public static class Equipments
     private static async Task<IResult> Delete(int id, ToirContext db)
     {
         var equip = await db.Equipment.FindAsync(id);
-        if (equip is null) return Api.NotFound("Не найдено");
+        if (equip is null) return Api.NotFound();
 
         var orders = await db.WorkOrders.AnyAsync(w => w.Equipment == id && w.Status != "выполнено");
         var records = await db.MaintenanceSchedules.AnyAsync(w => w.Equipment == id && w.Status != "закрыто");

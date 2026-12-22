@@ -1,7 +1,7 @@
-﻿namespace shared;
+﻿namespace Shared;
 
-public record api<T>(bool Success, T? Data, string Msg, string? ErrorCode = null)
+public record Api<T>(bool Success, T? Data, string Message, string? ErrorCode = null)
 { 
-    public static api<T> Ok(T data, string msg = "Успех") => new (true, data, msg);
-    public static api<T> Fail(string msg, string erCode) => new (false, default, msg, erCode);
+    public static Api<T> Ok(T data, string message = "Успех") => new (true, data, message);
+    public static Api<T> Fail(string message, string erCode) => new (false, default, message, erCode);
 }

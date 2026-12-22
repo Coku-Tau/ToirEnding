@@ -1,8 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using api.Data.Models;
 
-namespace api.Data.Models;
+namespace ToirApi.Data.Models;
 
 public partial class Worker
 {

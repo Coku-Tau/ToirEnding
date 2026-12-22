@@ -1,10 +1,10 @@
-﻿using api.Common;
-using api.Data;
-using api.Data.Models;
+﻿using ToirApi.Common;
 using Microsoft.EntityFrameworkCore;
-using shared;
+using Shared;
+using ToirApi.Data;
+using ToirApi.Data.Models;
 
-namespace api.Features;
+namespace ToirApi.Features;
 
 public static class WorkOrders
 {
@@ -73,18 +73,21 @@ public static class WorkOrders
             x.Priority,
             x.PlannedStart,
             x.PlannedEnd);
-        return Api.Ok(new WorkOrderDetailedResponse( record, statuses, x.MaterialWriteoffs.Select(w => new Writeoffs( w.Id, w.MaterialNavigation.Name, $"{w.Quantity}" )).ToList()));
+        return Api.Ok(new WorkOrderDetailedResponse( record, statuses, x.MaterialWriteoffs.Select(w => new MaterialResponse( w.Id, w.MaterialNavigation.Name ?? $"{w.Id}", w.MaterialNavigation.Location ?? "цех", w.Quantity)).ToList()));
     }
 
-    private static async Task<IResult> Create(WorkOrderRequest r, ToirContext db)
+    public static async Task<IResult> Create(WorkOrderRequest r, ToirContext db)
     {
         if (r.Type == "аварийная" && string.IsNullOrWhiteSpace(r.Reason))
             return Api.Bad("Причина обязательна для аварийной заявки");
+        var equipment = await db.Equipment.FirstOrDefaultAsync(e => e.Id == r.EquipmentId);
+        if (equipment is null) return Api.NotFound("Оборудование не найдено");
         var code = await GetNextNum(db);
         var order = new WorkOrder
         {
             Code = code,
             Equipment = r.EquipmentId,
+            MaintenanceType = r.MaintenanceType,
             Type = r.Type,
             Description = r.Description,
             Priority = r.Priority,
@@ -99,100 +102,85 @@ public static class WorkOrders
             db.WorkOrders.Add(order);
             await db.SaveChangesAsync();
         }
-        catch (DbUpdateException ex) 
+        catch (DbUpdateException) 
         {
-            return Api.Bad(ex.Message);
+            return Api.Bad("не удалось");
         }
         
-        return Api.Created(new {order.Id}); 
+        return Api.Created(new CreatedResponse (order.Id)); 
     }
-    private static async Task<IResult> Put(int id, WorkOrderRequest r, ToirContext db)
+    private static async Task<IResult> Put(int id, int brigadeId, ToirContext db)
     {
-        var e = await db.WorkOrder.FindAsync(id);
-        if (e is null) return Api.NotFound("Не найдено");
-        e.Status = r.Status;
-        e.OperationStart = r.OpStart;
-        
+        var e = await db.WorkOrders.FindAsync(id);
+        if (e is null) return Api.NotFound();
+        if (!await db.Brigades.AnyAsync(b => b.Id == brigadeId)) return Api.NotFound("Бригада не найдена");
+        var brigadeCheck = await db.WorkOrders.AsNoTracking().AnyAsync(w
+            => w.Brigade == brigadeId &&
+               w.Id != e.Id &&
+               (w.Status == "назначена" || w.Status == "в работе") &&
+               w.PlannedStart < e.PlannedEnd &&
+               w.PlannedEnd > e.PlannedStart);
+
+        if (brigadeCheck) return Api.Conflict("Бригада заняты на другой заявке в планируемый период");
+        e.Brigade = brigadeId;
+        e.Status = "назначена";
         try
         {
             await db.SaveChangesAsync();
         }
         catch (DbUpdateException ex)
         {
-            return Api.Bad(ex.Message);
+            return Api.Bad("Не удалось назначить бригаду.");
         }
         
         return Api.Ok("Обновлено");
     }
-    private static async Task<IResult> Delete(int id, ToirContext db)
-    {
-        var equip = await db.WorkOrder.FindAsync(id);
-        if (equip is null) return Api.NotFound("Не найдено");
-
-        var orders = await db.WorkOrders.AnyAsync(w => w.WorkOrder == id && w.Status != "выполнено");
-        var records = await db.MaintenanceSchedules.AnyAsync(w => w.WorkOrder == id && w.Status != "закрыто");
-
-        if (orders || records) return Api.Conflict("нельзя удалить");
-
-        equip.Status = "выведено из эксплуатации";
-        equip.Decommission = DateOnly.FromDateTime(DateTime.UtcNow);
-        
-        try
-        {
-            await db.SaveChangesAsync();
-        }
-        catch (DbUpdateException ex)
-        {
-            return Api.Bad(ex.Message);
-        }
-        
-        return Api.Ok("выведено");
-    }
     private static async Task<IResult> Complete(int id, WorkOrderCompleteRequest r, ToirContext db)
     {
-        var userId = user.GetUserId();
         var order = await db.WorkOrders.FindAsync(id);
-        if (order is null) return Api.NotFound("");
+        if (order is null) return Api.NotFound();
         
         foreach (var material in r.Materials)
         {
             var mat = await db.Materials.FindAsync(material.MaterialId);
-            if (mat == null || mat.StockQuantity < material.Quantity)
-                return Api.Bad("");
-            mat.StockQuantity -= material.Quantity;
+            if (mat == null || mat.CurrentQuantity < material.Quantity)
+                return Api.Bad($"Недостаточно {mat.Name}");
+            mat.CurrentQuantity -= material.Quantity;
             db.MaterialWriteoffs.Add(new MaterialWriteoff
             {
-                WorkOrderId = id,
-                CreatedBy = userId,
-                MaterialId = material.MaterialId,
+                WorkOrder = id,
+                Material = material.MaterialId,
                 Quantity = material.Quantity,
-                Price = mat.Price
+                Price = mat.Price.Value
             });
         }
 
         order.Status = "выполнена";
         order.ActualEnd = DateTime.UtcNow;
         order.Report = r.Report;
+
         try
         {
             await db.SaveChangesAsync();
         }
-        catch (DbUpdateException ex)
+        catch (DbUpdateException)
         {
-            return Api.Bad(ex.Message);
+            return Api.Bad("не удалось");
         }
 
-        return Api.Ok("");
+        return Api.Ok(new { order.Id });
     }
-
     private static async Task<IResult> Close(int id, ToirContext db)
     {
         var order = await db.WorkOrders.FindAsync(id);
-        if (order is null) return Api.NotFound("");
-
-        order.Status = "закрыта";
-        await db.SaveChangesAsync();
-        return Api.Ok("");
+        if (order is null) return Api.NotFound();
+        if (order.Status == "выполнена")
+        {
+            order.Status = "закрыта";
+            await db.SaveChangesAsync();
+            return Api.Ok(new { order.Id });
+        }
+        return Api.Conflict("Нельзя закрыть невыполненную заявку");
     }
     private static async Task<string> GetNextNum(ToirContext db)
     {

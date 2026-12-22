@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity.Data;
 
-namespace api.Features;
+namespace ToirApi.Features;
 //ses 2
 public static class Auth
 {

@@ -1,5 +1,4 @@
-﻿
-namespace api.Data.Models;
+﻿namespace ToirApi.Data.Models;
 
 public partial class AuditLog
 {
