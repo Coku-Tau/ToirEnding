@@ -15,10 +15,21 @@ builder.Services.ConfigureHttpJsonOptions(o =>
 builder.Services.AddOpenApi();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
+
+builder.Services.AddAuthentication();
+builder.Services.AddAuthorization();
 var app = builder.Build();
 
 app.MapOpenApi();
+
+app.UseAuthentication();
+app.UseAuthorization();
+
 app.MapEquipment();
+app.MapWorkOrder();
+app.MapSchedule();
+app.MapMainTypes();
+app.MapAuth();
 
 app.Run();
 

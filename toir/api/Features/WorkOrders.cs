@@ -22,7 +22,7 @@ public static class WorkOrders
         return app;
     }
 
-    private static async Task<IResult> GetAll(WorkOrderQuery q, ToirContext db)
+    private static async Task<IResult> GetAll([AsParameters] WorkOrderQuery q, ToirContext db)
     {
         IQueryable<WorkOrder> e = db.WorkOrders.AsNoTracking();
         

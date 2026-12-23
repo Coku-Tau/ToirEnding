@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-
-namespace ToirApi.Data.Models;
+﻿namespace ToirApi.Data.Models;
 
 public partial class MaintenanceType
 {
@@ -18,6 +15,8 @@ public partial class MaintenanceType
     public int? Periodicity { get; set; }
 
     public bool? ShutdownRequired { get; set; }
+
+    public bool? IsActive { get; set; }
 
     public virtual ICollection<MaintenanceDuration> MaintenanceDurations { get; set; } = new List<MaintenanceDuration>();
 

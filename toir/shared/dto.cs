@@ -1,5 +1,4 @@
 ﻿namespace Shared;
-//авторизация
 
 //оборудование
 public record EquipmentQuery(int? WorkshopId, string? Status, string? Search, int PageSize = 3, int Page = 1);
@@ -29,4 +28,10 @@ public record MaterialResponse(int Id, string Name, string Location, decimal Qua
 public record MaterialRequest(int MaterialId, decimal Quantity);
 public record History(DateTime? Date, string? Status);
 public record CreatedResponse(int id);
+
+//s_2
+//авторизация 
+public record LoginRequest(string Email, string Password);
+public record LoginResponse(string Name, string Role, string? Workshop);
+
 //аналитика

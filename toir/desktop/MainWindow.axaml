@@ -4,6 +4,46 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="desktop.MainWindow"
-        Title="desktop">
-    Welcome to Avalonia!
+        KeyDown="Window_KeyDown" Title="ТОиР"
+        Width="1200" Height="800"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <DockPanel>
+            <Border DockPanel.Dock="Top" Background="Plum" Padding="20">
+                <DockPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Spacing="20">
+                        <TextBlock Text="ТОиР-покемон" Foreground="AliceBlue" FontSize="30" FontWeight="Bold" />
+                        <Button Content="Обновить" Click="Refresh_Click" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="20">
+                        <Border Width="40" Height="40" CornerRadius="25" Background="DeepPink">
+                            <TextBlock Name="AvatarTxt" Text="AA" HorizontalAlignment="Center"
+                                       VerticalAlignment="Center" FontWeight="Bold" Foreground="AliceBlue" />
+                        </Border>
+                        <TextBlock Name="UserInfo" Foreground="AliceBlue" VerticalAlignment="Center"/>
+                        <Button Content="Выход" Click="ExitBtn_OnClick" Background="DarkRed" Foreground="AliceBlue"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+            
+            <Border DockPanel.Dock="Left" Width="200" Background="Pink" Padding="10">
+                <StackPanel Name="MenuPanel" Spacing="8">
+                    <Button Tag="Dashboard" Content="Главная" Click="Nav_Click" HorizontalAlignment="Stretch" Foreground="AliceBlue"/>
+                    <Button Tag="Equipment" Content="Оборудование" Click="Nav_Click" HorizontalAlignment="Stretch" Foreground="AliceBlue"/>
+                    <Button Tag="Orders" Content="Заявки" Click="Nav_Click" HorizontalAlignment="Stretch" Foreground="AliceBlue"/>
+                    <Button Tag="Schedule" Content="График ТО" Click="Nav_Click" HorizontalAlignment="Stretch" Foreground="AliceBlue"/>
+                    <Button Tag="Materials" Content="Материалы" Click="Nav_Click" HorizontalAlignment="Stretch" Foreground="AliceBlue"/>
+                    <Button Tag="Brigades" Content="Бригады" Click="Nav_Click" HorizontalAlignment="Stretch" Foreground="AliceBlue"/>
+                    <Button Tag="Reports" Content="Отчёты" Click="Nav_Click" HorizontalAlignment="Stretch" Foreground="AliceBlue"/>
+                </StackPanel>
+            </Border>
+            <DockPanel Margin="20">
+                <TextBlock Name="Breadcrumbs" DockPanel.Dock="Top" Text="Главная" Foreground="Gray" Margin="5"/>
+                <ContentControl Name="ContentArea" />
+            </DockPanel>
+        </DockPanel>
+        <Border Name="ToastBanner" IsVisible="False" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="20" Background="DeepPink" CornerRadius="6" Padding="16,10">
+            <TextBlock Name="ToastText" Foreground="AliceBlue" FontWeight="SemiBold" />
+        </Border>
+    </Grid>
 </Window>

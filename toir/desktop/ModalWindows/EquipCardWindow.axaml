@@ -1,0 +1,28 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Desktop.ModalWindows.EquipCardWindow"
+        Title="Карточка оборудования" Width="680" Height="460"
+        WindowStartupLocation="CenterOwner"
+        Loaded="Window_Loaded">
+    <DockPanel Margin="10">
+        <Button DockPanel.Dock="Bottom" Content="Закрыть" HorizontalAlignment="Right" Margin="0,10,0,0" Click="Close_Click" />
+        <TabControl>
+            <TabItem Header="Основная информация">
+                <StackPanel Margin="15" Spacing="10">
+                    <TextBlock x:Name="InvNum" FontWeight="Bold" FontSize="16" />
+                    <TextBlock x:Name="Status" />
+                    <TextBlock x:Name="Type" />
+                    <TextBlock x:Name="Workshop" />
+                    <TextBlock x:Name="ComDate" />
+                    <TextBlock x:Name="OpStart" />
+                </StackPanel>
+            </TabItem>
+            <TabItem Header="История заявок">
+                <DataGrid x:Name="OrdersGrid" AutoGenerateColumns="True" IsReadOnly="True" />
+            </TabItem>
+            <TabItem Header="История статусов">
+                <DataGrid x:Name="HistoryGrid" AutoGenerateColumns="True" IsReadOnly="True" />
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>

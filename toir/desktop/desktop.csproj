@@ -22,4 +22,31 @@
     <ItemGroup>
       <ProjectReference Include="..\shared\shared.csproj" />
     </ItemGroup>
+
+    <ItemGroup>
+      <Compile Update="Views\DashboardView.axaml.cs">
+        <DependentUpon>DashboardView.axaml</DependentUpon>
+        <SubType>Code</SubType>
+      </Compile>
+      <Compile Update="Views\EquipmentView.axaml.cs">
+        <DependentUpon>EquipmentView.axaml</DependentUpon>
+        <SubType>Code</SubType>
+      </Compile>
+      <Compile Update="Views\MaterialView.axaml.cs">
+        <DependentUpon>MaterialView.axaml</DependentUpon>
+        <SubType>Code</SubType>
+      </Compile>
+      <Compile Update="Views\ReportsView.axaml.cs">
+        <DependentUpon>ReportsView.axaml</DependentUpon>
+        <SubType>Code</SubType>
+      </Compile>
+      <Compile Update="Views\ScheduleView.axaml.cs">
+        <DependentUpon>ScheduleView.axaml</DependentUpon>
+        <SubType>Code</SubType>
+      </Compile>
+      <Compile Update="Views\WorkOrdersView.axaml.cs">
+        <DependentUpon>WorkOrdersView.axaml</DependentUpon>
+        <SubType>Code</SubType>
+      </Compile>
+    </ItemGroup>
 </Project>

@@ -1,0 +1,46 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             MinWidth="400" MinHeight="450"
+             x:Class="Desktop.Views.EquipmentView">
+    <DockPanel >
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="10">
+            <Button x:Name="AddBtn" Click="Add_Click" Content="Добавить оборудование" HorizontalContentAlignment="Center"  />
+            <TextBox x:Name="SearchBox" PlaceholderText="Поиск по инв.номеру"/>
+            <ComboBox x:Name="Filter" Width="150" SelectedIndex="0">
+                <ComboBoxItem Content="все"/>
+                <ComboBoxItem Content="в работе"/>
+                <ComboBoxItem Content="в ремонте"/>
+                <ComboBoxItem Content="в простое"/>
+                <ComboBoxItem Content="выведено из эксплуатации"/>
+            </ComboBox>
+            <Button x:Name="SearchBtn" Content="Применить" HorizontalContentAlignment="Center" Click="Filter_Click" />
+            <Button Content="Сбросить фильтры" Click="Reset_Click"/>
+        </StackPanel>
+        
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
+            <TextBlock Text="На странице: " VerticalAlignment="Center"/>
+            <ComboBox x:Name="PageSize" SelectedIndex="0" SelectionChanged="PageSize_Chng">
+                <ComboBoxItem Content="2"/><ComboBoxItem Content="3"/><ComboBoxItem Content="5"/>
+            </ComboBox>
+            <Button Content="Предыдущая" Click="Back_Clk"/>
+            <TextBlock x:Name="PageInf" Text="Стр. 1" VerticalAlignment="Center"/>
+            <Button Content="Следующая" Click="Next_Clk"/>
+        </StackPanel>
+
+        <DataGrid  x:Name="EqGrid" IsReadOnly="True" Foreground="DimGray" Margin="10" AutoGenerateColumns="True" DoubleTapped="Grid_DTap">
+            <DataGrid.Columns>
+                <DataGridTemplateColumn>
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" Spacing="5">
+                                <Button Content="изменить" Click="Edit_Click"/>
+                                <Button Content="удалить" Click="Delete_Click" Foreground="DarkRed"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+    </DockPanel>
+</UserControl>

@@ -15,7 +15,7 @@ public static class MaintenanceTypes
 
         g.MapGet("/", async (ToirContext db) => Api.Ok(await
             db.MaintenanceTypes.AsNoTracking()
-            .Select(m => new TypeResponse(m.Id, m.Name, m.Code, true)).ToListAsync()));
+            .Select(m => new TypeResponse(m.Id, m.Name, m.Code, m.IsActive)).ToListAsync()));
         g.MapPost("/", Create);
         g.MapPut("/{id:int}", Update);
         g.MapDelete("/{id:int}/deactivate", Delete);
@@ -48,7 +48,7 @@ public static class MaintenanceTypes
         type.Code = r.Code;
         type.Periodicity = r.Periodicity;
         type.PeriodicityUnit = r.UnitId;
-        //type.RequiresShutdown = r.RequiresShutdown;
+        type.ShutdownRequired = r.RequiresShutdown;
         try
         {
             await db.SaveChangesAsync();
@@ -68,7 +68,7 @@ public static class MaintenanceTypes
         if (await db.MaintenanceSchedules.AnyAsync(s => s.MaintenanceType == id && (s.Status == "запланировано" || s.Status == "назначено")))
             return Api.Conflict("нельзя деактивировать");
 
-        type.ShutdownRequired = false;
+        type.IsActive = false;
         try
         {
             await db.SaveChangesAsync();

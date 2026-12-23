@@ -21,7 +21,7 @@ public static class Equipments
         return app;
     }
 
-    private static async Task<IResult> GetAll(EquipmentQuery q, ToirContext db)
+    private static async Task<IResult> GetAll([AsParameters] EquipmentQuery q, ToirContext db)
     {
         IQueryable<Equipment> e = db.Equipment.AsNoTracking().Include(x => x.TypeNavigation);
         

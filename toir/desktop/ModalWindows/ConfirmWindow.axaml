@@ -1,0 +1,13 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Desktop.ModalWindows.ConfirmWindow"
+        Title="Подтверждение" Width="380" Height="170"
+        WindowStartupLocation="CenterOwner" CanResize="False">
+    <StackPanel Margin="20" Spacing="20">
+        <TextBlock x:Name="MessageText" TextWrapping="Wrap" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+            <Button Content="Отменить действие" Click="No_Click" />
+            <Button Content="Подтвердить" Background="Crimson" Foreground="White" Click="Yes_Click" />
+        </StackPanel>
+    </StackPanel>
+</Window>

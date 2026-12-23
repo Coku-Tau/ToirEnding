@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-
-namespace ToirApi.Data.Models;
+﻿namespace ToirApi.Data.Models;
 
 public partial class Equipment
 {
