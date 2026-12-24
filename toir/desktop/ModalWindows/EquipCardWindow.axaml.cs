@@ -25,7 +25,8 @@ public partial class EquipCardWindow : Window
         }
 
         var i = res.Data.Info;
-        Title = $"Карточка: {i.InventoryNumber}";
+        Title = $"Карточка оборудования: {i.InventoryNumber}";
+        Bread.Text = $"Главная / Оборудование / {i.InventoryNumber}";
         InvNum.Text = $"Инвентарный №: {i.InventoryNumber}";
         Status.Text = $"Статус: {i.Status}";
         Type.Text = $"ID типа оборудования: {i.TypeId}";

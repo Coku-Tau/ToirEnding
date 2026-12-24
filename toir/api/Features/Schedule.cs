@@ -12,7 +12,7 @@ public static class Schedule
 {
     public static IEndpointRouteBuilder MapSchedule(this IEndpointRouteBuilder app)
     {
-        var g = app.MapGroup("/api/schedule").WithTags("Schedule").RequireAuthorization();
+        var g = app.MapGroup("/api/schedule").WithTags("Schedule");
 
         g.MapGet("/", GetAll);
         g.MapGet("/upcoming", (int? days, ToirContext db) =>
@@ -43,7 +43,13 @@ public static class Schedule
     }
     private static async Task<IResult> Create(ScheduleRequest r, ToirContext db)
     {
-        var s = new MaintenanceSchedule { Equipment = r.EquipmentId, MaintenanceType = r.TypeId, PlannedDate = r.PlannedDate, Status = "запланировано" };
+        var s = new MaintenanceSchedule
+        {
+            Equipment = r.EquipmentId, 
+            MaintenanceType = r.TypeId, 
+            PlannedDate = r.PlannedDate, 
+            Status = "запланировано"
+        };
         try
         {
             db.MaintenanceSchedules.Add(s);
@@ -64,12 +70,12 @@ public static class Schedule
         if (r.WorkOrder.HasValue)
             return Api.Conflict("Заявка для этой записи графика уже создана");
         var order = new WorkOrderRequest(r.Equipment, r.MaintenanceTypeNavigation.Id, "плановая", $"Плановое ТО по графику: {r.MaintenanceTypeNavigation.Name}",
-            "средний", "создана", null, r.PlannedDate, r.PlannedDate.AddDays(1));
+            "средний", null, r.PlannedDate, r.PlannedDate.AddDays(1));
         var createResult = await WorkOrders.Create(order, db);
         if (createResult is not Microsoft.AspNetCore.Http.HttpResults.Created<Api<CreatedResponse>> created)
             return createResult;
 
-        r.WorkOrder = created.Value.Data.id;
+        r.WorkOrder = created.Value.Data.Id;
         r.Status = "назначено";
 
         await db.SaveChangesAsync();

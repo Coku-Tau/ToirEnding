@@ -1,8 +1,55 @@
 ﻿<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="Desktop.Views.WorkOrdersView">
-    Welcome to Avalonia!
+<DockPanel Margin="16">
+        <StackPanel DockPanel.Dock="Top" Spacing="10" Margin="0,0,0,12">
+            <DockPanel>
+                <Button Content="+ Создать заявку" Background="RoyalBlue" Foreground="White" HorizontalAlignment="Right" Click="Add_Click" />
+            </DockPanel>
+
+            <WrapPanel Orientation="Horizontal">
+                <ComboBox Name="StatusFilter" Width="160" Margin="0,0,8,8">
+                    <ComboBoxItem Content="Все статусы" IsSelected="True" />
+                    <ComboBoxItem Content="создана" />
+                    <ComboBoxItem Content="назначена" />
+                    <ComboBoxItem Content="в работе" />
+                    <ComboBoxItem Content="выполнена" />
+                    <ComboBoxItem Content="закрыта" />
+                    <ComboBoxItem Content="отменена" />
+                </ComboBox>
+
+                <ComboBox Name="PriorityFilter" Width="160" Margin="0,0,8,8">
+                    <ComboBoxItem Content="Все приоритеты" IsSelected="True" />
+                    <ComboBoxItem Content="критический" />
+                    <ComboBoxItem Content="высокий" />
+                    <ComboBoxItem Content="средний" />
+                    <ComboBoxItem Content="низкий" />
+                </ComboBox>
+
+                <DatePicker Name="StartDatePicker" Margin="0,0,8,8" />
+                <DatePicker Name="EndDatePicker" Margin="0,0,8,8" />
+
+                <Button Content="Применить" Background="RoyalBlue" Foreground="White" Margin="0,0,8,8" Click="FilterBtn_Click" />
+                <Button Content="Сбросить" Margin="0,0,8,8" Click="Reset_Click" />
+            </WrapPanel>
+        </StackPanel>
+
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10" Margin="0,12,0,0">
+            <TextBlock Text="На странице:" VerticalAlignment="Center" />
+            <ComboBox Name="PageSizeBox" Width="80" SelectionChanged="PageSize_Changed">
+                <ComboBoxItem Content="5" IsSelected="True" />
+                <ComboBoxItem Content="10" />
+                <ComboBoxItem Content="15" />
+            </ComboBox>
+            <Button Content="Назад" Click="PrevPage_Click" />
+            <TextBlock Name="PageInf" Text="Стр. 1" VerticalAlignment="Center" FontWeight="SemiBold" />
+            <Button Content="Вперёд" Click="NextPage_Click" />
+        </StackPanel>
+
+        <DataGrid Name="OrdersGrid"
+                  AutoGenerateColumns="True"
+                  IsReadOnly="True"
+                  GridLinesVisibility="All"
+                  DoubleTapped="OrdersGrid_DoubleTapped" />
+    </DockPanel>
 </UserControl>

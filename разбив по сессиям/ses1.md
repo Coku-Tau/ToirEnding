@@ -1,3 +1,4 @@
+## SQL скрипт
 ```sql
 create table if not exists role (
 	id int generated always as identity primary key,
@@ -161,13 +162,14 @@ create table if not exists audit_log (
 	action text not null,
 	created_at timestamp with time zone default current_timestamp
 );
+```
+## Sql триггеры и функции
+```sql
 
 ```
-## dotnet ef dbcontext scaffold "Host=localhost;Port=5432;Database=toire;Username=postgres;Password=123" npgsql.EntityFrameworkCore.PostgreSQL --output-dir Models --context-dir Data --context  ToirContext --force
-
+#### dotnet ef dbcontext scaffold "Host=localhost;Port=5432;Database=toire;Username=postgres;Password=123" npgsql.EntityFrameworkCore.PostgreSQL --output-dir Models --context-dir Data --context  ToirContext --force
+## program.cs
 ```c#
-//program.cs
-
 var builder = WebApplication.CreateBuilder(args);
 
 var conn = builder.Configuration.GetConnectionString("DefaultConnection");
@@ -188,31 +190,28 @@ app.MapSchedule();
 app.MapMainTypes();
 
 app.Run();
-
 ```
 ---
-### appset.json 
+## appset.json 
 ```
 "ConnectionStrings": {
     "DefaultCOnnection": "Host=localhost;Port=5432;Database=toire;Username=postgres;Password=123"
   },
 ```
 ---
-
+## api.cs
 ```c#
 namespace Shared;
-//api.cs
+
 public record Api<T>(bool Success, T? Data, string Message, string? ErrorCode = null)
 { 
     public static Api<T> Ok(T data, string message = "Успех") => new (true, data, message);
     public static Api<T> Fail(string message, string erCode) => new (false, default, message, erCode);
 }
 ```
-
+## dto.cs
 ```c#
 namespace Shared;
-//dto.cs
-//авторизация
 
 //оборудование
 public record EquipmentQuery(int? WorkshopId, string? Status, string? Search, int PageSize = 3, int Page = 1);
@@ -242,12 +241,10 @@ public record MaterialResponse(int Id, string Name, string Location, decimal Qua
 public record MaterialRequest(int MaterialId, decimal Quantity);
 public record History(DateTime? Date, string? Status);
 public record CreatedResponse(int id);
-//аналитика
 ```
-
+## ApiResponse.cs
 ```c#
 namespace ToirApi.Common;
-//ApiResponse.cs
 
 public static class Api
 {
@@ -264,10 +261,9 @@ public static class Api
     public static IResult Error(string msg = "Внутренняя ошибка сервера", string erCode = "INTERNAL_ERROR") => Fail(500, msg, erCode);
 }
 ```
-
+## GlobalExceptionHandler.cs
 ```c#
 namespace ToirApi.Common;
-//GlobalExceptionHandler.cs
 
 public class GlobalExceptionHandler : IExceptionHandler
 {
@@ -293,10 +289,9 @@ public class GlobalExceptionHandler : IExceptionHandler
     }
 }
 ```
-
+## Equipments.cs
 ```c#
 namespace ToirApi.Features;
-//Equipments.cs
 
 public static class Equipments
 {
@@ -435,11 +430,10 @@ public static class Equipments
     }
 }
 ```
-
+## WorkOrders.cs
+Копия equipments.cs +-
 ```c#
 namespace ToirApi.Features;
-//WorkOrders.cs
-//Копия equipments.cs +-
 
 public static class WorkOrders
 {
@@ -632,10 +626,9 @@ public static class WorkOrders
     }
 }
 ```
-
+## MaintenanceTypes.cs
 ```c#
 namespace ToirApi.Features;
-//MaintenanceTypes.cs
 
 public static class MaintenanceTypes
 {
@@ -711,10 +704,9 @@ public static class MaintenanceTypes
     }
 }
 ```
-
+## Schedule.cs
 ```c#
 namespace ToirApi.Features;
-//Schedule.cs
 
 public static class Schedule
 {

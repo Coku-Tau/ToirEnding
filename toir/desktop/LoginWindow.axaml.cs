@@ -37,8 +37,7 @@ public partial class LoginWindow : Window
         {
             var result = await ApiSvc.PostAsync<LoginResponse>(
                 "auth/login",
-                new LoginRequest("ivanov.ii@pmz.ru", "Ivanov2026!"));
-               // new LoginRequest(EmailBox.Text, PasswordBox.Text));
+                new LoginRequest(EmailBox.Text, PasswordBox.Text));
             if (result.Success == true)
             {
                 var user = result.Data;

@@ -19,6 +19,13 @@ public static class WorkOrders
         g.MapPost("/{id:int}/complete", Complete);
         g.MapPost("/{id:int}/close", Close);
         
+        var r = app.MapGroup("/api").WithTags("Directories");
+        r.MapGet("/materials", async (ToirContext db) => Api.Ok(await db.Materials.AsNoTracking()
+            .Select(x => new MaterialResponse(x.Id, x.Name, x.Location, x.CurrentQuantity)).ToListAsync()));
+        
+        r.MapGet("/brigades", async (ToirContext db) => Api.Ok(await db.Brigades.AsNoTracking().Include(x => x.SpecialtyNavigation).Select(
+            x => new BrigadeResponse(x.Id, x.Name, x.Code, x.SpecialtyNavigation.Name, x.Workshop)).ToListAsync()));
+        
         return app;
     }
 
@@ -43,6 +50,7 @@ public static class WorkOrders
             .Skip((q.Page - 1) * q.PageSize).Take(q.PageSize)
             .Select(x => new WorkOrderResponse(
                 x.Id,
+                x.Code,
                 x.Equipment,
                 x.Workshop,
                 x.Status,
@@ -66,6 +74,7 @@ public static class WorkOrders
 
         var record = new WorkOrderResponse(
             x.Id,
+            x.Code,
             x.Equipment,
             x.Workshop,
             x.Status,

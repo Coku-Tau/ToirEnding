@@ -64,7 +64,7 @@ public static class Equipments
             x.Workshop,
             x.Commission,
             x.OperationStart);
-        return Api.Ok(new EquipmentDetailedResponse( equip, statuses, x.WorkOrders.Select(w => new WorkOrderResponse( w.Id, w.Equipment, w.Workshop, w.Status, w.Type, w.Priority, w.PlannedStart, w.PlannedEnd)).ToList()));
+        return Api.Ok(new EquipmentDetailedResponse( equip, statuses, x.WorkOrders.Select(w => new WorkOrderResponse( w.Id, w.Code, w.Equipment, w.Workshop, w.Status, w.Type, w.Priority, w.PlannedStart, w.PlannedEnd)).ToList()));
     }
 
     private static async Task<IResult> Create(EquipmentRequest r, ToirContext db)

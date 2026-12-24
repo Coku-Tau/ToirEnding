@@ -8,9 +8,9 @@ public record EquipmentRequest(string InventoryNumber, string Status, int Worksh
 
 //заявки
 public record WorkOrderQuery(int? WorkshopId, string? Status, string? Priority, DateOnly? StartDate, DateOnly? EndDate, int PageSize = 3, int Page = 1);
-public record WorkOrderResponse(int Id, int EquipmentId, int? WorkshopId, string? Status, string? Type, string? Priority, DateOnly PlannedStart, DateOnly PlannedEnd);
+public record WorkOrderResponse(int Id, string Code, int EquipmentId, int? WorkshopId, string? Status, string? Type, string? Priority, DateOnly PlannedStart, DateOnly PlannedEnd);
 public record WorkOrderDetailedResponse( WorkOrderResponse Info, List<History> Statuses, List<MaterialResponse> Materials);
-public record WorkOrderRequest(int EquipmentId, int MaintenanceType, string Type, string Description, string Priority, string Status, string? Reason, DateOnly PlannedStart, DateOnly PlannedEnd);
+public record WorkOrderRequest(int EquipmentId, int MaintenanceType, string Type, string Description, string Priority, string? Reason, DateOnly PlannedStart, DateOnly PlannedEnd);
 public record WorkOrderCompleteRequest(List<MaterialRequest> Materials, string Report);
 
 //виды ТО
@@ -24,12 +24,13 @@ public record ScheduleResponse(int Id, string Status, int EquipmentId, int Works
 public record ScheduleRequest(string Status, int EquipmentId, int TypeId, DateOnly PlannedDate, int? BrigadeId);
 
 //вспомогательные
-public record MaterialResponse(int Id, string Name, string Location, decimal Quantity);
+public record MaterialResponse(int Id, string Name, string Location, decimal? Quantity);
 public record MaterialRequest(int MaterialId, decimal Quantity);
 public record History(DateTime? Date, string? Status);
-public record CreatedResponse(int id);
+public record CreatedResponse(int Id);
 
 //s_2
+public record BrigadeResponse(int Id, string Name, string Code, string Specialization, int? WorkshopId);
 //авторизация 
 public record LoginRequest(string Email, string Password);
 public record LoginResponse(string Name, string Role, string? Workshop);

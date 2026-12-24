@@ -1,0 +1,39 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Desktop.ModalWindows.OrderCreateWindow"
+        Title="Новая заявка" Width="430" Height="530"
+        WindowStartupLocation="CenterOwner" CanResize="False">
+    <StackPanel Margin="20" Spacing="10">
+        <NumericUpDown Name="EqBox" PlaceholderText="id оборудования *" HorizontalAlignment="Stretch" Minimum="0" Maximum="4" FormatString="0" ShowButtonSpinner="False"/>
+        <NumericUpDown Name="ToBox" PlaceholderText="id типа ТО *" HorizontalAlignment="Stretch" Minimum="0" Maximum="40" FormatString="0" ShowButtonSpinner="False"/>
+
+        <ComboBox Name="TypeBox" HorizontalAlignment="Stretch" SelectionChanged="TypeBox_Changed">
+            <ComboBoxItem Content="аварийная" IsSelected="True" />
+            <ComboBoxItem Content="плановая" />
+            <ComboBoxItem Content="текущая" />
+        </ComboBox>
+
+        <ComboBox Name="PriorityBox" HorizontalAlignment="Stretch">
+            <ComboBoxItem Content="критический" />
+            <ComboBoxItem Content="высокий" IsSelected="True" />
+            <ComboBoxItem Content="средний" />
+            <ComboBoxItem Content="низкий" />
+        </ComboBox>
+
+        <TextBox Name="ReasonBox" PlaceholderText="Причина" />
+        <TextBox Name="DescBox" PlaceholderText="Описание работ" AcceptsReturn="True" Height="75" TextWrapping="Wrap" />
+
+        <TextBlock Text="Плановое начало:" />
+        <DatePicker Name="StartPicker" HorizontalAlignment="Stretch" />
+
+        <TextBlock Text="Плановое завершение:" />
+        <DatePicker Name="EndPicker" HorizontalAlignment="Stretch" />
+
+        <TextBlock Name="ErrText" Foreground="Red" TextWrapping="Wrap" />
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10" Margin="5">
+            <Button Content="Отмена" Click="Cancel_Click" />
+            <Button Content="Создать" Background="LightSlateGray" Foreground="White" Click="Save_Click" />
+        </StackPanel>
+    </StackPanel>
+</Window>
